@@ -1,9 +1,11 @@
 # memes
 
-A small, versioned collection of memes built from TV and film frames.
+A small, versioned collection of memes built from frames lifted out of pop culture — TV, film,
+video games, adverts, album art, whatever the joke needs.
 
 **Each meme lives entirely in one folder.** Copy or zip `memes/<id>/` and you have the source
-frame, every finished image, and the record of how each was made — nothing else is required.
+frame, the font it was set in, every finished image, and the record of how each was made —
+nothing else is required.
 
 ## Layout
 
@@ -11,56 +13,93 @@ frame, every finished image, and the record of how each was made — nothing els
 | --- | --- |
 | `memes/<id>/README.md` | The idea, purpose, provenance, and version history for one meme. |
 | `memes/<id>/meme.json` | Machine-readable record: source, each version, caption, checksums. |
-| `memes/<id>/source/` | Original frames, unmodified, used by this meme only. |
+| `memes/<id>/source/` | Frames, unmodified, used by this meme only. |
 | `memes/<id>/font/` | A face this meme carries when it does not use the house Impact, with its licence. |
 | `memes/<id>/out/` | Rendered images, one file per version: `<id>-v<N>.png`. |
 | `manifest.json` | Index of every meme: folder, record, current version. |
-| `scripts/render.sh` | Typesets captions onto a source image. |
+| `scripts/render.sh` | Typesets captions onto a source image and verifies the result. |
 
-## Rules
+## House rules
 
 - **IDs are meaningful.** A kebab-case phrase from the joke, e.g. `tokens-were-ai`. Every file
   and folder for that meme carries the id.
-- **Folders never share files.** A frame used by two memes is copied into both, so a meme can be
-  shared, moved, or deleted without touching another.
-- **Versions are immutable.** Once `<id>-v1.png` has been shared, never edit it. Change the
-  wording by rendering `-v2` and recording why in the meme's README.
-- **Sources are read-only.** Crops, cleanup, or alternate frames get their own source file.
+- **Folders never share files.** A frame or font used by two memes is copied into both, so a
+  meme can be shared, moved, or deleted without touching another.
+- **Versions are immutable.** Once a version has been shared, never edit it. Change the wording
+  by rendering the next version and recording why in the meme's README.
+- **Sources are read-only.** Crops, cleanup, or alternate frames get their own source file,
+  named for what they are.
 - **Two layers of record.** `memes/<id>/meme.json` is the truth for that meme; the root
   `manifest.json` only indexes the meme folders and their current versions.
+- **Nothing carries metadata.** Rendered images are pixels and nothing else.
 
 ## Making a meme
 
-1. Create the folder and drop the frame in:
+1. Scaffold the folder and drop the frame in `source/`:
 
    ```sh
-   mkdir -p memes/<id>/source memes/<id>/out
+   mkdir -p memes/<id>/{source,out}
    ```
 
-2. Write `memes/<id>/README.md`: the idea, why it's funny, and where the frame came from.
-3. Render it (optional fourth argument draws a top caption):
+2. Write `memes/<id>/README.md`: the idea, why it's funny, where the frame came from, and how
+   the type was set. Copy the shape of an existing one.
+3. Render a version (see [Rendering](#rendering)).
+4. Record it in `memes/<id>/meme.json` — file, date, caption, type values, and `sha256` — then
+   add the meme to `manifest.json` and the catalog below.
 
-   ```sh
-   scripts/render.sh memes/<id>/source/frame.png memes/<id>/out/<id>-v1.png $'line one\nline two'
-   ```
+## Rendering
 
-4. Record the version in `memes/<id>/meme.json` (file, date, caption, `sha256`) and add the meme
-   to the root `manifest.json` and the catalog below.
+```sh
+scripts/render.sh <source.png> <out.png> "<bottom text>" ["<top text>"]
+```
+
+Captions are drawn over the frame, trimmed to their ink, and placed by gravity. `\n` in the
+text starts a new line. Everything else comes from the image width and height, and each value
+can be overridden:
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `POINTSIZE` | `width / 14` | Type size in px. Set it to land on a bitmap face's pixel grid. |
+| `STROKE` | `pointsize / 14`, min 2 | Outline width in px. `0` draws no outline. |
+| `INSET_TOP` | `height / 16` | Distance from the top edge to the top caption. |
+| `INSET_BOTTOM` | `height / 18` | Distance from the bottom edge to the bottom caption. |
+| `INTERLINE` | `0` | Extra px between lines of a wrapped caption. |
+| `FONT` | `Impact` | Font name or path. A meme's own face lives in `memes/<id>/font/`. |
+
+Example, a source whose own lettering is being replaced:
+
+```sh
+FONT=memes/all-your-supabase-are-belong-to-us/font/PressStart2P-Regular.ttf \
+STROKE=0 POINTSIZE=32 INSET_BOTTOM=168 INTERLINE=20 \
+scripts/render.sh memes/<id>/source/clean.png memes/<id>/out/<id>-v4.png \
+  $'CATS: ALL YOUR SUPABASE ARE\nBELONG TO US'
+```
 
 ## Type style
 
 House style for captions: Impact, all caps, white fill with a black stroke, centered at the top
 and bottom of the frame, sized automatically from the image width. Setup on top, punchline on
-the bottom. `scripts/render.sh` applies it, and each meme's README records the exact values
-(font file, point size, stroke, insets) it produced for that frame under "Type & style".
+the bottom. Each meme's README records the exact values its versions were rendered with under
+"Type & style".
 
-Rendered PNGs are metadata-free: only `IHDR`/`IDAT`/`IEND`, never profiles, comments,
-timestamps, resolution, or text chunks. `render.sh` strips them and then verifies the output,
-failing rather than shipping a file that carries metadata.
+When the source has lettering of its own, the meme keeps it: the face goes under
+`memes/<id>/font/` with its licence beside it, `FONT=` points at it, and `STROKE=0 POINTSIZE=`
+match the source screen. `all-your-supabase-are-belong-to-us` is the worked example — a Mega
+Drive bitmap face at 32px on a frame scaled 4×, so the type lands on the original's pixel grid.
 
-A meme whose source has its own lettering carries a face under `memes/<id>/font/` and renders
-with `FONT=<path>`, optionally `STROKE=0` when the original has no outline and `POINTSIZE=` to
-land on the face's pixel grid. That meme's README records the values it used.
+## Verification
+
+Rendered PNGs are metadata-free: only `IHDR`/`IDAT`/`IEND` and, where a palette is needed,
+`PLTE`/`tRNS` — never profiles, comments, timestamps, resolution, or text chunks. `render.sh`
+strips them and then scans the output, failing rather than shipping a file that carries
+metadata.
+
+Renders are reproducible: the same inputs produce byte-identical output, so every version's
+`sha256` in `meme.json` can be checked, and a mismatch means the inputs moved.
+
+```sh
+shasum -a 256 memes/<id>/out/<id>-v1.png
+```
 
 ## Catalog
 
@@ -71,5 +110,6 @@ land on the face's pixel grid. That meme's README records the values it used.
 
 ## Credits
 
-Frames belong to their studios and appear here for parody. Each meme's README names the show,
-episode, and year.
+Every frame belongs to whoever made it — studio, publisher, artist — and appears here for
+parody. Each meme's README names the work, the scene, and the year; bundled fonts keep their own
+licence beside them.
