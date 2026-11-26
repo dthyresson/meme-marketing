@@ -12,6 +12,15 @@
   },
   "memes": [
     {
+      "id": "all-your-supabase-are-belong-to-us",
+      "title": "All Your Supabase Are Belong To Us",
+      "folder": "memes/all-your-supabase-are-belong-to-us",
+      "record": "memes/all-your-supabase-are-belong-to-us/meme.json",
+      "currentVersion": 4,
+      "file": "memes/all-your-supabase-are-belong-to-us/out/all-your-supabase-are-belong-to-us-v4.png",
+      "tags": ["supabase", "postgres", "database", "games", "pun"]
+    },
+    {
       "id": "tokens-were-ai",
       "title": "Tokens Were AI",
       "folder": "memes/tokens-were-ai",

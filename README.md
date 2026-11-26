@@ -12,6 +12,7 @@ frame, every finished image, and the record of how each was made — nothing els
 | `memes/<id>/README.md` | The idea, purpose, provenance, and version history for one meme. |
 | `memes/<id>/meme.json` | Machine-readable record: source, each version, caption, checksums. |
 | `memes/<id>/source/` | Original frames, unmodified, used by this meme only. |
+| `memes/<id>/font/` | A face this meme carries when it does not use the house Impact, with its licence. |
 | `memes/<id>/out/` | Rendered images, one file per version: `<id>-v<N>.png`. |
 | `manifest.json` | Index of every meme: folder, record, current version. |
 | `scripts/render.sh` | Typesets captions onto a source image. |
@@ -57,10 +58,15 @@ Rendered PNGs are metadata-free: only `IHDR`/`IDAT`/`IEND`, never profiles, comm
 timestamps, resolution, or text chunks. `render.sh` strips them and then verifies the output,
 failing rather than shipping a file that carries metadata.
 
+A meme whose source has its own lettering carries a face under `memes/<id>/font/` and renders
+with `FONT=<path>`, optionally `STROKE=0` when the original has no outline and `POINTSIZE=` to
+land on the face's pixel grid. That meme's README records the values it used.
+
 ## Catalog
 
 | Meme | Source | Current | File |
 | --- | --- | --- | --- |
+| [all-your-supabase-are-belong-to-us](memes/all-your-supabase-are-belong-to-us/README.md) — "CATS: ALL YOUR SUPABASE ARE / BELONG TO US" | *Zero Wing*, CATS intro (1991) | v4 | `memes/all-your-supabase-are-belong-to-us/out/all-your-supabase-are-belong-to-us-v4.png` |
 | [tokens-were-ai](memes/tokens-were-ai/README.md) — "AS GOD AS MY WITNESS / I THOUGHT TOKENS WERE AI" | *WKRP in Cincinnati*, "Turkeys Away" (1978) | v3 | `memes/tokens-were-ai/out/tokens-were-ai-v3.png` |
 
 ## Credits

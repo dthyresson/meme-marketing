@@ -1,0 +1,91 @@
+{
+  "id": "all-your-supabase-are-belong-to-us",
+  "title": "All Your Supabase Are Belong To Us",
+  "idea": "Zero Wing's CATS announcing his conquest of the world, with base swapped for the database: the announcement is total, grammatically wrong, and impossible to argue with when the speaker now owns all the rows.",
+  "tags": ["supabase", "postgres", "database", "games", "pun"],
+  "source": {
+    "file": "source/zero-wing-cats-1991-clean.png",
+    "width": 1280,
+    "height": 896,
+    "origin": "The 320x224 Zero Wing intro capture, burned-in caption cleared to black, scaled 4x nearest-neighbour",
+    "sha256": "b708c289074653721149f84565ba7e25308a62886ae990f3c33752917feec63c",
+    "derivedFrom": {
+      "file": "source/zero-wing-cats-1991.png",
+      "width": 320,
+      "height": 224,
+      "origin": "Zero Wing (Toaplan), Mega Drive/Genesis intro, 1991",
+      "url": "https://upload.wikimedia.org/wikipedia/en/0/03/Aybabtu.png",
+      "sha256": "57dc1de54c5ea56d2cc3082a0431d129d96b21cf09b7abed75232a07774c1902"
+    }
+  },
+  "font": {
+    "file": "font/PressStart2P-Regular.ttf",
+    "family": "Press Start 2P",
+    "license": "SIL Open Font License 1.1",
+    "licenseFile": "font/OFL.txt",
+    "sha256": "034c77f1f05ec89421e4a63f0e3a4ca1ecf852cc6d2bf611f126f275728e017d"
+  },
+  "currentVersion": 4,
+  "versions": [
+    {
+      "version": 1,
+      "file": "out/all-your-supabase-are-belong-to-us-v1.png",
+      "source": "source/zero-wing-cats-panel.png",
+      "rendered": "2026-11-26",
+      "width": 1200,
+      "height": 600,
+      "caption": {
+        "top": "IN A.D. 2101, WAR WAS BEGINNING",
+        "bottom": "ALL YOUR SUPABASE ARE BELONG TO US"
+      },
+      "typeset": "Impact 64px, white fill on 4px black stroke, top and bottom center",
+      "notes": "House-style draft on the cropped portrait panel. Superseded: the face does not match the source.",
+      "sha256": "06a960143b1fa3e93fbadfebce6d824225c26e55a1d2d652d8d1579743a62c4f"
+    },
+    {
+      "version": 2,
+      "file": "out/all-your-supabase-are-belong-to-us-v2.png",
+      "source": "source/zero-wing-cats-1991-clean.png",
+      "rendered": "2026-11-26",
+      "width": 1280,
+      "height": 896,
+      "caption": {
+        "top": "IN A.D. 2101, WAR WAS BEGINNING",
+        "bottom": "ALL YOUR SUPABASE ARE BELONG TO US"
+      },
+      "typeset": "Press Start 2P 32px, white fill, no stroke (no outline in the original), top and bottom center",
+      "notes": "Full 320x224 frame at 4x, both caption slots, arcade bitmap face.",
+      "sha256": "b4f83e48f85ef2f51f1fb1158e0f6f91a0896e53e1014a5cc2237663629d5675"
+    },
+    {
+      "version": 3,
+      "file": "out/all-your-supabase-are-belong-to-us-v3.png",
+      "source": "source/zero-wing-cats-1991-clean.png",
+      "rendered": "2026-11-26",
+      "width": 1280,
+      "height": 896,
+      "caption": {
+        "top": null,
+        "bottom": "ALL YOUR SUPABASE ARE BELONG TO US"
+      },
+      "typeset": "Press Start 2P 32px, white fill, no stroke, bottom center",
+      "notes": "One caption slot only, like the source screen: the portrait carries the setup, the line lands at the bottom.",
+      "sha256": "d59b3ab4c7868f209c1dd8d33386e74f9d314fdd9625d3ce484dd30a16afd46d"
+    },
+    {
+      "version": 4,
+      "file": "out/all-your-supabase-are-belong-to-us-v4.png",
+      "source": "source/zero-wing-cats-1991-clean.png",
+      "rendered": "2026-11-26",
+      "width": 1280,
+      "height": 896,
+      "caption": {
+        "top": null,
+        "bottom": "CATS: ALL YOUR SUPABASE ARE\nBELONG TO US"
+      },
+      "typeset": "Press Start 2P 32px, white fill, no stroke, bottom center, 168px inset, 20px interline",
+      "notes": "Current. Keeps the speaker attribution and the source's two-line shape; break set before BELONG, line gap widened, caption under the portrait at the original's baseline.",
+      "sha256": "a496583101ff6ef09cc7501b59060550132b626f9a0b3daf38de7c56adcdf28c"
+    }
+  ]
+}

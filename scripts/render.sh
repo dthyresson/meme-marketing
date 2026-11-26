@@ -4,11 +4,13 @@
 #   scripts/render.sh <source.png> <out.png> "<bottom text>" ["<top text>"]
 #
 # Captions use Impact, white fill on a black stroke, sized from the image width. Use \n in the
-# text for a line break. Override the auto size with POINTSIZE=<px>.
+# text for a line break. Overrides: POINTSIZE=<px>, STROKE=<px> (0 for no outline),
+# INSET_TOP=<px> and INSET_BOTTOM=<px> for placement, INTERLINE=<px> for the gap between
+# lines, and FONT=<name or path> for a meme that carries its own face.
 set -euo pipefail
 
 if [ "$#" -lt 3 ]; then
-  sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'
   exit 64
 fi
 
@@ -21,27 +23,41 @@ command -v magick >/dev/null || { echo "render.sh needs ImageMagick 7 (magick)" 
 
 dimensions=$(magick identify -format "%w %h" "$source[0]")
 read -r width height <<<"$dimensions"
+font=${FONT:-Impact}
 pointsize=${POINTSIZE:-$(( width / 14 ))}
-stroke=$(( pointsize / 14 ))
-if (( stroke < 2 )); then stroke=2; fi
+if [ -n "${STROKE:-}" ]; then
+  stroke=$STROKE
+else
+  stroke=$(( pointsize / 14 ))
+  if (( stroke < 2 )); then stroke=2; fi
+fi
 textwidth=$(( width - width / 8 ))
+insettop=${INSET_TOP:-$(( height / 16 ))}
+insetbottom=${INSET_BOTTOM:-$(( height / 18 ))}
+interline=${INTERLINE:-0}
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
 typeset_caption() {
-  magick -background none -fill white -stroke black -strokewidth "$stroke" \
-    -font Impact -pointsize "$pointsize" -size "${textwidth}x" \
+  local args=(-background none -fill white)
+  if (( stroke > 0 )); then
+    args+=(-stroke black -strokewidth "$stroke")
+  fi
+  if (( interline > 0 )); then
+    args+=(-interline-spacing "$interline")
+  fi
+  magick "${args[@]}" -font "$font" -pointsize "$pointsize" -size "${textwidth}x" \
     caption:"$2" -trim +repage "$1"
 }
 
 layers=()
 if [ -n "$top" ]; then
   typeset_caption "$work/top.png" "$top"
-  layers+=("$work/top.png" -gravity north -geometry "+0+$(( height / 16 ))" -composite)
+  layers+=("$work/top.png" -gravity north -geometry "+0+$insettop" -composite)
 fi
 typeset_caption "$work/bottom.png" "$bottom"
-layers+=("$work/bottom.png" -gravity south -geometry "+0+$(( height / 18 ))" -composite)
+layers+=("$work/bottom.png" -gravity south -geometry "+0+$insetbottom" -composite)
 
 # Output carries no metadata: no profiles, comments, timestamps, resolution, or text chunks.
 magick "$source" "${layers[@]}" \
