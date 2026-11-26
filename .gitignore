@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Command Code local state, except learned taste preferences
+.commandcode/*
+!.commandcode/taste/

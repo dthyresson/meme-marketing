@@ -1,0 +1,58 @@
+{
+  "id": "tokens-were-ai",
+  "title": "Tokens Were AI",
+  "idea": "Arthur Carlson's turkey-drop letdown, with turkeys swapped for tokens: something shipped with total confidence, fell out of the sky, and its author insists it should have flown.",
+  "tags": ["ai", "llm", "tokens", "tv", "pun"],
+  "source": {
+    "file": "source/wkrp_turkeys_could_fly.png",
+    "width": 961,
+    "height": 540,
+    "origin": "WKRP in Cincinnati, S1E7 \"Turkeys Away\" (1978)",
+    "sha256": "d69df27482978c5e70f3406464c35515906a600630b51e5b3b572363591dcd1b"
+  },
+  "currentVersion": 3,
+  "versions": [
+    {
+      "version": 1,
+      "file": "out/tokens-were-ai-v1.png",
+      "rendered": "2026-11-26",
+      "width": 961,
+      "height": 540,
+      "caption": {
+        "top": null,
+        "bottom": "as god as my witness\ni thought tokens were ai"
+      },
+      "typeset": "Impact 68px, white fill on 4px black stroke, bottom center",
+      "notes": "First render: lowercase, two-line bottom caption.",
+      "sha256": "ab89a76f2e44b10613ca07b171426f19f853e4eae7b97736bdd0fc6967467c49"
+    },
+    {
+      "version": 2,
+      "file": "out/tokens-were-ai-v2.png",
+      "rendered": "2026-11-26",
+      "width": 961,
+      "height": 540,
+      "caption": {
+        "top": "AS GOD AS MY WITNESS",
+        "bottom": "TOKENS WERE AI"
+      },
+      "typeset": "Impact 68px, white fill on 4px black stroke, top and bottom center",
+      "notes": "WKRP read: uppercase, setup on top, punchline on bottom.",
+      "sha256": "30e0e6fe3ffecb3d801f96ee23dc02b4ae00caec78356deabd0a1999593cfe67"
+    },
+    {
+      "version": 3,
+      "file": "out/tokens-were-ai-v3.png",
+      "rendered": "2026-11-26",
+      "width": 961,
+      "height": 540,
+      "caption": {
+        "top": "AS GOD AS MY WITNESS",
+        "bottom": "I THOUGHT TOKENS WERE AI"
+      },
+      "typeset": "Impact 68px, white fill on 4px black stroke, top and bottom center",
+      "notes": "Full setup restored on the bottom line; current.",
+      "sha256": "4d763dad6a4239f045a910b77dcbed28a0b63a81e9672fe19a8ba67a93607e04"
+    }
+  ]
+}

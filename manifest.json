@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "updated": "2026-11-26",
+  "conventions": {
+    "layout": "everything a meme needs lives in memes/<id>/; folders never share files",
+    "id": "kebab-case phrase from the joke; every file for a meme uses it",
+    "record": "memes/<id>/meme.json is the source of truth for that meme",
+    "render": "memes/<id>/out/<id>-v<N>.png",
+    "immutability": "a published version is never edited; render a new version instead",
+    "metadata": "rendered PNGs carry no ancillary chunks; render.sh strips and verifies this",
+    "checksums": "sha256 over the file bytes, lowercase hex"
+  },
+  "memes": [
+    {
+      "id": "tokens-were-ai",
+      "title": "Tokens Were AI",
+      "folder": "memes/tokens-were-ai",
+      "record": "memes/tokens-were-ai/meme.json",
+      "currentVersion": 3,
+      "file": "memes/tokens-were-ai/out/tokens-were-ai-v3.png",
+      "tags": ["ai", "llm", "tokens", "tv", "pun"]
+    }
+  ]
+}
