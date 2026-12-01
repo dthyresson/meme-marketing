@@ -1,0 +1,32 @@
+{
+  "id": "we-dont-need-codes",
+  "title": "We Don't Need Codes",
+  "idea": "Doc Brown's send-off from Back to the Future, with roads swapped for code: the route that got us here was humans typing, and we're not taking that road again now that LLMs and coding agents are driving.",
+  "tags": ["ai", "llm", "coding-agents", "developers", "film", "pun"],
+  "source": {
+    "file": "source/where-were-going-template.jpg",
+    "width": 1368,
+    "height": 764,
+    "origin": "Blank template of the Back to the Future (1985) finale frame; Doc Brown at the wheel with Marty McFly and Jennifer Parker",
+    "url": "https://templates.meme/templates/where-were-going-we-dont-need-roads",
+    "sha256": "a0dbf12623ba745100deb7e5dee11ddb5c3ac9f3de6b85d0396e1be28cc7a337"
+  },
+  "currentVersion": 1,
+  "versions": [
+    {
+      "version": 1,
+      "file": "out/we-dont-need-codes-v1.png",
+      "source": "source/where-were-going-template.jpg",
+      "rendered": "2026-12-01",
+      "width": 1368,
+      "height": 764,
+      "caption": {
+        "top": "CODES? WHERE WE'RE GOING",
+        "bottom": "WE DON'T NEED CODES"
+      },
+      "typeset": "Impact 97px, white fill on 6px black stroke, top and bottom center",
+      "notes": "Keeps the source line's question-then-answer shape with roads swapped for codes; setup on the DeLorean roof, punchline on the hood.",
+      "sha256": "f617fb2ed4545947be2c4fcb3c8bbf39ac68f5e8ffdcf24a8cb889832305c4a8"
+    }
+  ]
+}

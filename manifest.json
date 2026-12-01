@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-11-26",
+  "updated": "2026-12-01",
   "conventions": {
     "layout": "everything a meme needs lives in memes/<id>/; folders never share files",
     "id": "kebab-case phrase from the joke; every file for a meme uses it",
@@ -28,6 +28,15 @@
       "currentVersion": 3,
       "file": "memes/tokens-were-ai/out/tokens-were-ai-v3.png",
       "tags": ["ai", "llm", "tokens", "tv", "pun"]
+    },
+    {
+      "id": "we-dont-need-codes",
+      "title": "We Don't Need Codes",
+      "folder": "memes/we-dont-need-codes",
+      "record": "memes/we-dont-need-codes/meme.json",
+      "currentVersion": 1,
+      "file": "memes/we-dont-need-codes/out/we-dont-need-codes-v1.png",
+      "tags": ["ai", "llm", "coding-agents", "developers", "film", "pun"]
     }
   ]
 }

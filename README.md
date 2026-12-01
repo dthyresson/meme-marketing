@@ -107,6 +107,7 @@ shasum -a 256 memes/<id>/out/<id>-v1.png
 | --- | --- | --- | --- |
 | [all-your-supabase-are-belong-to-us](memes/all-your-supabase-are-belong-to-us/README.md) — "CATS: ALL YOUR SUPABASE ARE / BELONG TO US" | *Zero Wing*, CATS intro (1991) | v4 | `memes/all-your-supabase-are-belong-to-us/out/all-your-supabase-are-belong-to-us-v4.png` |
 | [tokens-were-ai](memes/tokens-were-ai/README.md) — "AS GOD AS MY WITNESS / I THOUGHT TOKENS WERE AI" | *WKRP in Cincinnati*, "Turkeys Away" (1978) | v3 | `memes/tokens-were-ai/out/tokens-were-ai-v3.png` |
+| [we-dont-need-codes](memes/we-dont-need-codes/README.md) — "CODES? WHERE WE'RE GOING / WE DON'T NEED CODES" | *Back to the Future* finale (1985) | v1 | `memes/we-dont-need-codes/out/we-dont-need-codes-v1.png` |
 
 ## Credits
 
